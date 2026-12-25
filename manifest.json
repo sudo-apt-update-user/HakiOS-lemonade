@@ -1,0 +1,51 @@
+{
+  "name": "hakios",
+  "version": "27.2",
+  "date": "20261225",
+  "codename": "lemonade",
+  "soc": "sm8350",
+  "soc_family": "sm8xxx",
+  "variant": "userdebug",
+  "mode": "open",
+  "defconfig": "qcom_generic",
+  "git_commit": "af2c289",
+  "boot_args": [
+    "-v",
+    "cpus=1",
+    "console_screen=1",
+    "console_scale=2",
+    "launchd_unsecure_cache=1",
+    "thermal=0"
+  ],
+  "efi_ready": true,
+  "efi_errors": [],
+  "efi_warnings": [
+    "Kernel > BootLogo: missing; its failsafe (\"\") is taken"
+  ],
+  "artifacts": {
+    "boot-ram.sh": {
+      "bytes": 90,
+      "sha256": "7f723592f1c938d58842b20f424095865a13d3def43c07acabdd67f26f089285"
+    },
+    "boot.img": {
+      "bytes": 7012352,
+      "sha256": "69457161f272faa0c296c37c29f9e622ecabaf6de5cc546a1e407895c711d31d"
+    },
+    "build_info.txt": {
+      "bytes": 229,
+      "sha256": "2dcf341c378c5e77666af68e1b9e9e8a01400d09465912aed52af85e5529a903"
+    },
+    "kernel": {
+      "bytes": 19490264,
+      "sha256": "a72c0fcf7b842b89adcf3b87b4e5ebaedb1fa3336e3398c170f7381428c53899"
+    },
+    "loader.efi": {
+      "bytes": 91136,
+      "sha256": "d73c6d851c565bc03777e4a0f89968fdd2ef69490e42e85d10842d325f0837db"
+    },
+    "ramdisk.img": {
+      "bytes": 4194304,
+      "sha256": "e15e5b04f50dfc85aaf8ae6619805de350111fe8cbb0c56fd1be415e9d100b2d"
+    }
+  }
+}

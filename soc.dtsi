@@ -1,0 +1,70 @@
+/dts-v1/;
+
+// Qualcomm Snapdragon 888 (SM8350 / Lahaina) minimal SoC description for kernel boot bring-up.
+// Hardware addresses verified against mainline Linux arch/arm64/boot/dts/qcom/sm8350.dtsi
+// and Project-Silicium/Mu-Silicium Platforms/OnePlus/lemonadePkg/Library/MemoryMapLib/MemoryMapLib.c.
+/ {
+	name = "sm8350";
+	description = "Qualcomm Snapdragon 888 (SM8350, lahaina)";
+
+	// Clock controllers (qcom,gcc-sm8350 and qcom,sm8350-dispcc).
+	// Display clock offsets are omitted for minimal kernel-only boot (soft backlight).
+	clocks {
+		gcc = <0x00100000>;
+		dispcc = <0x0af00000>;
+	};
+
+	display {
+		dsi0 = <0x0ae94000>;
+	};
+
+	pins {
+		tlmm = <0x0f100000>;
+	};
+
+	spmi {
+		core = <0x0c440000>;
+		cnfg = <0x0c40a000>;
+		observer = <0x0e600000>;
+		channels = <0x0c600000>;
+		ee = <0>;
+	};
+
+	smmu {
+		apps = <0x15000000>;
+	};
+
+	rpmh {
+		cmd-db = <0x80860000>;
+		cmd-db-size = <0x20000>;
+		rsc = <0x18220000>;
+		tcs-offset = <0xd00>;
+	};
+
+	thermal {
+		tsens = <0x0c263000 0x0c265000>;
+	};
+
+	cpufreq {
+		block = "epss";
+		epss = <0x18591000>;
+		epss-domain-size = <0x1000>;
+		domains = <0x18591000 0x18592000 0x18593000>;
+		domain-cores = <4 3 1>;
+	};
+
+	// Platform core description used by loader.efi and XNU kernel early boot.
+	platform {
+		io-base = <0x00400000>;
+		io-size = <0x3fc00000>;
+		ufs = <0x01d84000>;
+		gic-dist = <0x17a00000>;
+		gic-redist = <0x17a60000>;
+		gic-redist-size = <0x100000>;
+		gic-redist-stride = <0x20000>;
+		cores = <8>;
+		core-shift = <8>;
+		small-cores = <0x0f>;
+		psci = "smc";
+	};
+};

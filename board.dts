@@ -1,0 +1,30 @@
+/dts-v1/;
+
+// OnePlus 9 (lemonade, Qualcomm Snapdragon 888 / SM8350) minimal kernel-boot board package.
+// Intentionally keeps all optional hardware features disabled for first-stage XNU kernel bring-up
+// via OpenCore / OpenDuet (`fastboot boot boot.img`, RAM-only).
+//
+// Framebuffer base (0xE4D00000, Display Reserved 0x02400000, 1080x2400 @ 32bpp) from
+// Project-Silicium/Mu-Silicium Platforms/OnePlus/lemonadePkg.
+/ {
+	name = "lemonade";
+	description = "OnePlus 9";
+	soc = "sm8350";
+
+	// Minimal kernel-only bring-up: no optional device drivers enabled yet.
+	features = <>;
+
+	backlight {
+		type = "soft";
+	};
+
+	loader {
+		fb-base = <0xe4d00000>;
+	};
+
+	boot {
+		fastboot-product = "lemonade";
+		cpus = <1>;
+		bootargs = "-v", "console_screen=1", "console_scale=2", "launchd_unsecure_cache=1", "thermal=0";
+	};
+};

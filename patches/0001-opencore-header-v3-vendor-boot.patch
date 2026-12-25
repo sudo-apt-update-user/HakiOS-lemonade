@@ -1,0 +1,35 @@
+diff --git a/boot/opencore/Platform/OpenCore/OpenCoreBuild.py b/boot/opencore/Platform/OpenCore/OpenCoreBuild.py
+index ca0113e..7f37581 100644
+--- a/boot/opencore/Platform/OpenCore/OpenCoreBuild.py
++++ b/boot/opencore/Platform/OpenCore/OpenCoreBuild.py
+@@ -75,12 +75,16 @@ def group_firmware(dump: Path, target: Path) -> list[dict]:
+             for group, comment, _ in FIRMWARE_GROUPS if group in counts]
+ 
+ 
+-def header_version(p: dict) -> int:
+-    """The boot image header for fastboot boot: the phone's own when it is 0 to 2; else 1, with the trees appended to the
+-    kernel -- what ABLs of every generation take from fastboot boot (a POCO X5 Pro's, whose own boot image is newer,
+-    boots it). 3 and 4 are made too, for an ABL that will take nothing older (Booter > Fastboot > HeaderVersion)."""
++def header_version(p: dict, has_dtb: bool = True) -> int:
++    """The boot image header for fastboot boot: the phone's own when it is 0 to 2; else 1 when device trees are
++    bundled (what ABLs of every generation take from fastboot boot), or the phone's own 3/4 when no device tree is
++    bundled and ABL supplies them from vendor_boot (Booter > Fastboot > HeaderVersion)."""
+     found = p['boot'].get('header_version')
+-    return found if found in (0, 1, 2) else 1
++    if found in (0, 1, 2):
++        return found
++    if found in (3, 4) and not has_dtb:
++        return found
++    return 1
+ 
+ 
+ def avb_of(p: dict) -> dict:
+@@ -97,7 +101,7 @@ def make_config(p: dict, args: list[str], dtb_from: str, firmware: list[dict], r
+     screen = OcRamDiskLib.screen_of(p['display'].get('width'), p['display'].get('height'), C.console_scale(args))
+     return {
+         'Booter': {
+-            'Fastboot': {'Product': p['codename'], 'HeaderVersion': header_version(p), 'OsVersion': p['boot']['os_version'],
++            'Fastboot': {'Product': p['codename'], 'HeaderVersion': header_version(p, bool(dtb_from)), 'OsVersion': p['boot']['os_version'],
+                          'Cmdline': OcBootImage.CMDLINE, 'PageSize': p['boot'].get('page') or OcBootImage.PAGE,
+                          'Avb': avb_of(p)},
+             'Loader': {'Path': C.LOADER, 'FramebufferBase': p['display'].get('framebuffer', 0)},

@@ -1,0 +1,14 @@
+# Board hardware config for OnePlus 9 (lemonade)
+include device/common/HakiOSConfig.mk
+
+TARGET_BOARD_PLATFORM := lahaina
+TARGET_BOOTLOADER_BOARD_NAME := lemonade
+TARGET_SOC := sm8350
+TARGET_DEVICE_DIR := device/oneplus/lemonade
+TARGET_DEFAULT_DEFCONFIG := qcom_generic
+
+BOARD_BOOTIMG_HEADER_VERSION := 3
+BOARD_KERNEL_PAGESIZE := 4096
+BOARD_FRAMEBUFFER_BASE := 0xE4D00000
+BOARD_DISPLAY_WIDTH := 1080
+BOARD_DISPLAY_HEIGHT := 2400

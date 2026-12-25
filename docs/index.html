@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HakiOS Lemonade — XNU Kernel Boot para OnePlus 9 (SM8350)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141824;
+      --surface-2: #1b2131;
+      --border: #273047;
+      --text: #eef2ff;
+      --muted: #9aa7c2;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(56,189,248,0.16), transparent 60%),
+                  radial-gradient(900px 500px at 85% 10%, rgba(167,139,250,0.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    header {
+      text-align: center;
+      padding: 36px 20px 44px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(52,211,153,0.35); }
+    .badge.accent { color: var(--accent); border-color: rgba(56,189,248,0.35); }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #fff 15%, var(--accent) 65%, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.06rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07090f;
+    }
+    .btn.secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn.secondary:hover { border-color: var(--accent); }
+    section {
+      margin-top: 42px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+    .chain .node {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+    .chain .arrow { color: var(--accent); font-weight: 700; }
+    pre {
+      background: #080a0f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #d7e3ff;
+      margin: 12px 0;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(56,189,248,0.1);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #bae6fd;
+    }
+    pre code { background: none; padding: 0; color: inherit; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:last-child td { border-bottom: none; }
+    .stripes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stripe {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+    .swatch {
+      height: 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .note {
+      background: rgba(52,211,153,0.08);
+      border: 1px solid rgba(52,211,153,0.3);
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: #d1fae5;
+      font-size: 0.93rem;
+      margin-top: 16px;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-row">
+        <span class="badge accent">OnePlus 9 &middot; lemonade</span>
+        <span class="badge">Snapdragon 888 &middot; SM8350</span>
+        <span class="badge ok">XNU 12377.121.6 &middot; QEMU Verified</span>
+        <span class="badge">RAM-Only &middot; Header v3</span>
+      </div>
+      <h1>HakiOS Lemonade</h1>
+      <p class="subtitle">
+        Port mínimo de arranque del kernel <strong>Apple XNU (12377.121.6)</strong> para el
+        <strong>OnePlus 9 (SM8350)</strong> usando <strong>HakiOS OpenCore + OpenDuet</strong>.
+        Arranca desde RAM con <code>fastboot boot</code> sin flashear particiones ni requerir archivos de Apple.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" id="btn-release" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade/releases/latest">Descargar boot.img (Release)</a>
+        <a class="btn secondary" id="btn-repo" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade">Ver repositorio en GitHub</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Cadena de arranque</h2>
+      <div class="chain">
+        <span class="node">fastboot boot</span>
+        <span class="arrow">&rarr;</span>
+        <span class="node">ABL (vendor_boot DTBs)</span>
+        <span class="arrow">&rarr;</span>
+        <span class="node">OpenDuet UEFI</span>
+        <span class="arrow">&rarr;</span>
+        <span class="node">loader.efi (lemonade)</span>
+        <span class="arrow">&rarr;</span>
+        <span class="node">XNU 12377.121.6</span>
+        <span class="arrow">&rarr;</span>
+        <span class="node">OpenLaunchd (#)</span>
+      </div>
+      <div class="note">
+        <strong>Sin riesgo de brick:</strong> Nada se escribe al almacenamiento UFS del teléfono.
+        La imagen vive en RAM (<code>0xF0000000</code>) y al mantener presionado el botón de encendido 15 segundos vuelves a tu Android intacto.
+      </div>
+    </section>
+
+    <section>
+      <h2>Cómo probarlo en tu OnePlus 9</h2>
+      <pre><code># 1. Reinicia tu OnePlus 9 (bootloader desbloqueado) en modo fastboot
+adb reboot bootloader
+
+# 2. Arranca HakiOS temporalmente en RAM (NO uses fastboot flash)
+fastboot boot boot.img</code></pre>
+      <div class="grid">
+        <div class="card">
+          <h3>boot.img (6.7 MiB)</h3>
+          <p>Imagen Android Header v3 (página 4096) con OpenDuet, <code>loader.efi</code>, kernel XNU 12377 y ramdisk OpenLaunchd listos para <code>fastboot boot</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Solo Kernel + Shell</h3>
+          <p>Arranca con <code>cpus=1</code>, <code>console_screen=1</code>, <code>console_scale=2</code> y <code>features = &lt;&gt;</code> para un primer arranque limpio y seguro.</p>
+        </div>
+        <div class="card">
+          <h3>Verificado en QEMU</h3>
+          <p>Compilado con <code>clang-20</code> y enlazado con <code>ld64-609</code> (cctools). Probado end-to-end con OpenDuet hasta el prompt <code>#</code> de OpenLaunchd.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Mapa de hardware (SM8350 / lemonade)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Dirección / Configuración</th>
+            <th>Origen</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Framebuffer</strong></td>
+            <td><code>0xE4D00000</code> &middot; <code>1080&times;2400 @ 32bpp</code> (36 MiB)</td>
+            <td>Mu-Silicium <code>lemonadePkg</code></td>
+          </tr>
+          <tr>
+            <td><strong>GICv3</strong></td>
+            <td><code>GICD 0x17A00000</code> &middot; <code>GICR 0x17A60000</code> (stride <code>0x20000</code>)</td>
+            <td>Linux mainline <code>sm8350.dtsi</code></td>
+          </tr>
+          <tr>
+            <td><strong>CPUs &amp; PSCI</strong></td>
+            <td>8 núcleos Kryo 680 (<code>core-shift = 8</code>, <code>small-cores = 0x0f</code>, <code>smc</code>)</td>
+            <td>Linux mainline <code>sm8350.dtsi</code></td>
+          </tr>
+          <tr>
+            <td><strong>UFS &amp; MMIO</strong></td>
+            <td><code>UFS 0x01D84000</code> &middot; <code>io-base 0x00400000</code>, <code>io-size 0x3FC00000</code></td>
+            <td>Linux mainline <code>sm8350.dtsi</code></td>
+          </tr>
+          <tr>
+            <td><strong>Payload &amp; Header</strong></td>
+            <td><code>PAYLOAD_BASE 0xF0000000</code> (64 MiB) &middot; Android Header <code>v3</code></td>
+            <td>LineageOS <code>sm8350-common</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Diagnóstico por franjas de OpenDuet</h2>
+      <div class="stripes">
+        <div class="stripe">
+          <div class="swatch" style="background:#ffffff;"></div>
+          <strong>Blanca</strong><br />OpenDuet inició y pintó en <code>0xE4D00000</code> (MMU off).
+        </div>
+        <div class="stripe">
+          <div class="swatch" style="background:#38bdf8;"></div>
+          <strong>Azul</strong><br />Tablas de páginas creadas y MMU encendida.
+        </div>
+        <div class="stripe">
+          <div class="swatch" style="background:#34d399;"></div>
+          <strong>Verde</strong><br />Payload copiado a <code>0xF0000000</code> y UEFI listo.
+        </div>
+        <div class="stripe">
+          <div class="swatch" style="background:#fbbf24;"></div>
+          <strong>Amarilla</strong><br /><code>loader.efi</code> lanzado; sigue el log de XNU.
+        </div>
+        <div class="stripe">
+          <div class="swatch" style="background:#f87171;"></div>
+          <strong>Roja</strong><br />Error fatal: lee el motivo debajo de las franjas.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Checksums (SHA-256)</h2>
+      <pre><code>69457161f272faa0c296c37c29f9e622ecabaf6de5cc546a1e407895c711d31d  boot.img
+a72c0fcf7b842b89adcf3b87b4e5ebaedb1fa3336e3398c170f7381428c53899  kernel
+d73c6d851c565bc03777e4a0f89968fdd2ef69490e42e85d10842d325f0837db  loader.efi
+e15e5b04f50dfc85aaf8ae6619805de350111fe8cbb0c56fd1be415e9d100b2d  ramdisk.img</code></pre>
+    </section>
+
+    <footer>
+      Basado en <a href="https://github.com/oosexgang/hakios-xnu-kernel">oosexgang/hakios-xnu-kernel</a> &middot;
+      Sin binarios propietarios de Apple ni firmware de Qualcomm.
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const host = location.hostname;
+      if (host.endsWith('.github.io')) {
+        const owner = host.split('.')[0];
+        const repo = location.pathname.split('/').filter(Boolean)[0] || 'HakiOS-lemonade';
+        const base = 'https://github.com/' + owner + '/' + repo;
+        document.getElementById('btn-repo').href = base;
+        document.getElementById('btn-release').href = base + '/releases/latest';
+      }
+    })();
+  </script>
+</body>
+</html>

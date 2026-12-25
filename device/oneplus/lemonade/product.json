@@ -1,0 +1,38 @@
+{
+  "codename": "lemonade",
+  "vendor": "oneplus",
+  "title": "OnePlus 9",
+  "product": "hakios_lemonade",
+  "soc": "sm8350",
+  "soc_family": "sm8xxx",
+  "gpu": "Adreno 660",
+  "cpus": 8,
+  "display": {
+    "width": 1080,
+    "height": 2400
+  },
+  "default_defconfig": "qcom_generic",
+  "boot": {
+    "fastboot_product": "lemonade",
+    "header_version": 3,
+    "page": 4096,
+    "os_version": 469762444,
+    "ab": true,
+    "dynamic_partitions": true
+  },
+  "bootargs": [
+    "-v",
+    "cpus=1",
+    "console_screen=1",
+    "console_scale=2",
+    "launchd_unsecure_cache=1",
+    "thermal=0"
+  ],
+  "apple": {
+    "name": "iPhone 11",
+    "model": "iPhone12,1",
+    "system": "iOS",
+    "build": "24B119"
+  },
+  "framebuffer": "0xE4D00000"
+}

@@ -1,0 +1,165 @@
+OpenDuet: started at 0x0000000040200000
+OpenDuet: device tree at 0x0000000048000000
+OpenDuet: EL 0x0000000000000001
+OpenDuet: RAM ranges 0x0000000000000001
+OpenDuet: reserved regions 0x0000000000000000
+OpenDuet: MMU on, page tables 0x0000000000000007
+OpenDuet: payload at 0x00000000f0000000
+OpenDuet: loader.efi at 0x00000001bf060000
++--------------------------------------------------+
+|  HakiOS                                          |
++--------------------------------------------------+
+  Open XNU boot environment  /  POCO X5 Pro
+
+XNULOADER v3  |  UEFI recovery
+CurrentEL=1 MIDR=414fd0b1 MMFR0=101122 CNTFRQ=62500000 image=1bf060000
+platform qemu-virt
+payload entry 'loader.efi' size 16400
+payload entry 'kernel' size 12965d8
+payload entry 'ramdisk' size 400000
+payload entry 'cmdline' size 55
+kernel va fffffff007004000..fffffff00873e5d8 entry fffffff0075704a8
+largest free block f4000000 size ca000000
+phys window f4000000 size ca000000, claim status 0
+low DMA memory e8000000
+kernel loaded at pa f7004000..f8740000
+pac: the kernel has no __DATA,__pac_keys section: no keys, nothing to sign
+ramdisk at pa f8740000 size 400000
+return slot patched at f75717f0, checkpoint 0
+identity: serial number LTJHGMUEWY, ECID 1bea04c8e47a6 (a random one: another device at every boot; identity= keeps one, tools/identity.py)
+cores for the kernel, in the order it takes them: 0
+device tree f8b40000 len 3158, boot_args f8b50000, top f8b54000
+cmdline: debug=0x8 serial=3 lowdma=0xe8000000 lowdma_mb=128 -v cpus=1 console_screen=1 console_scale=2 launchd_unsecure_cache=1 thermal=0 rd=md0
+jumping to f75704a8
+Darwin Kernel Version 12377.121.6: Fri Dec 25 23:49:25 UTC 2026; antigravity:xnu-12377-hakios/BUILD/obj/DEVELOPMENT_ARM64_BCM2837
+scale_setup: max_mem_actual 0xc9f00000 sane_size 0xc536f000 serverperfmode 0 scale 2 base 512 -> task_max 1024 thread_max 5120
+pmap_startup() init/release time: 120970 microsec
+vm_page_bootstrap: 201128 free pages, 5656 wired pages
+VM bootstrap: 60 maps, 256 entries and 64 nodes available
+Enable all vm_debug options with boot-arg vm_debug=1
+Maximum number of VM swap files: 5
+gIOKitPageableFixed     : 0xfffffff104238000 - 0xfffffff164238000 (1536M)
+mb                      : 0xfffffff164238000 - 0xfffffff168238000 (64M)
+compressor              : 0xfffffff168238000 - 0xfffffff23215c000 (3231M)
+bufferhdr               : 0xfffffff23215c000 - 0xfffffff2323b4000 (2400K)
+ipc_kernel_map          : 0xfffffff2323b4000 - 0xfffffff2343b4000 (32M)
+ipc_kernel_copy_map     : 0xfffffff2343b4000 - 0xfffffff234bb4000 (8M)
+kmem_data_private_range : 0xfffffff234bb4000 - 0xfffffff36203c000 (4820M)
+bsd_pageable            : 0xfffffff36203c000 - 0xfffffff363284000 (18M)
+zone_meta               : 0xfffffff363284000 - 0xfffffff3653e4000 (33M)
+zones                   : 0xfffffff3653e4000 - 0xfffffff9653e4000 (24G)
+kmem_data_shared_range  : 0xfffffff9653e4000 - 0xfffffffa9286c000 (4820M)
+kmem_io                 : 0xfffffffa9286c000 - 0xfffffffad286c000 (1024M)
+kmem_ptr_range_0        : 0xfffffffad286c000 - 0xfffffffbffcf8000 (4820M)
+vm: "vm_compressor_mode" is 2
+zone_init: map VM    0xfffffff3653e4000:0xfffffff44ba48000 (3686M, 3686M usable)
+zone_init: map RO    0xfffffff44ba48000:0xfffffff49871c000 (1228M, 1228M usable)
+zone_init: map GEN0  0xfffffff49871c000:0xfffffff57ed80000 (3686M, 3686M usable)
+zone_init: map GEN1  0xfffffff57ed80000:0xfffffff6653e4000 (3686M, 3686M usable)
+zone_init: map GEN2  0xfffffff6653e4000:0xfffffff74ba4c000 (3686M, 3686M usable)
+zone_init: map GEN3  0xfffffff74ba4c000:0xfffffff8320b4000 (3686M, 3686M usable)
+zone_init: map DATA  0xfffffff8320b4000:0xfffffff9653e4000 (4915M, 4915M usable)
+zone_init: metadata  0xfffffff363294000:0xfffffff364a94000 (24M)
+zone_init: metabits  0xfffffff364a94000:0xfffffff3653d4000 (9M)
+zone_init: extra     0:0 (0B)
+Unable to find vm tag  for btlog
+VM bootstrap done: 58 maps, 232 entries and 60 nodes left
+standard timeslicing quantum is 10000 us
+standard background quantum is 2500 us
+Long logs support configured: size: 16384
+Firehose configured: 16 chunks, 8 io pages
+OSLog stream configured: stream: 8192 bytes, cache: 2112 bytes
+OSLog stream verification: 0
+Log queues configured: slot count: 9, per-slot size: 32768, total size: 294912
+[trap_telemetry] trap_telemetry_init
+mig_table_max_displ = 90 mach_kobj_count = 381
+kdp_core zlib memory 0x8000
+Serial requested, consistent debug disabled or debug boot arg not present, configuring debugging over serial
+iBoot version: iBoot-8422.100.650
+iBoot Stage 2 version: 
+IONVRAM.cpp:start:1447 - ...
+IONVRAM.cpp:initImageFormat:1586 - NVRAM size is 8192 bytes
+IONVRAM.cpp:getNVRAMProperties:1340 - _bankSize=0x2000, _bankCount=0x1, _currentBank=0
+IONVRAMCHRPHandler.cpp:unserializeImage:487 - NVRAM : commonPartitionOffset - 0x30, commonPartitionSize - 0x1fd0, systemPartitionOffset - 0xffffffff, systemPartitionSize - 0
+IONVRAMCHRPHandler.cpp:unserializeVariables:584 - _commonSize 0x1fd0, _systemSize 0
+IONVRAM.cpp:handleEphDM:1373 - ephemeral-data-mode not supported
+minicrypto: registered (md5, sha1, sha2, hmac, aes-ecb/cbc/ctr, hmac-drbg prng with chacha20 per CPU); no xts/gcm, no RSA; des, 3des and chacha20-poly1305 refused
+vm: creating swapout thread
+vm: creating swapfile creation thread
+vm: creating swapfile GC thread
+lockdown_mode: lockdown mode in nvram is off
+calling mpo_policy_init for vnguard
+Security policy loaded: Guarded vnode policy (vnguard)
+calling mpo_policy_init for AMFI
+Security policy loaded: Apple Mobile File Integrity (stand-in) (AMFI)
+calling mpo_policy_init for Sandbox
+Security policy loaded: Seatbelt sandbox policy (stand-in) (Sandbox)
+No POST boot-arg set.
+IOServicePH::kIOMessageSystemCapabilityChange: will 0xf->0xf
+IOServicePH::systemPowerChange to 0x30
+IOServicePH::kIOMessageSystemCapabilityChange: did 0xf->0xf
+GenericARMPE: platform "device-tree"
+GenericARMCPU: cpu 0 (phys id 0x0) registered
+Copyright (c) 1982, 1986, 1989, 1991, 1993
+	The Regents of the University of California. All rights reserved.
+
+MAC Framework successfully initialized
+using 4038 buffer headers and 4038 cluster IO buffer headers
+ktriage_register_subsystem_strings: set subsystem 8 strings
+mbinit: done [64 MB total pool size, (42/21) split]
+New aio workqueue implementation selected
+dlil_init: Waiting for all the create dlil kernel threads to get scheduled at least once.
+dlil_init: All the created dlil kernel threads have been scheduled at least once. Proceeding.
+ifnet_attach: All kernel threads created for interface lo0 have been scheduled at least once. Proceeding.
+skip attaching fsw to lo0 using legacy TX model
+Added memory device md0/rmd0 (01000000/0E000000) at FFFFFFF008740000 for 0000000000400000
+BSD root: md0, major 1, minor 0
+spec_open : si_devbsdunit initialized to (0), throttle_mask is (0x0), isssd is (0)
+apfs: device 1,0: requests to it are taken one by one (apfs_cheap=0: put together)
+apfs: 1 thread on a request of many pieces (0 helpers)
+apfs: volume 0 "Root" of container 0 (at 0 MB): 6 files, 6 directories, 53 blocks of 4096 used
+board: qemu-virt (QEMU virt (aarch64)): virtio
+rtc: this board's board file names no clock of a PMIC (rtc { }): none read
+backlight: board qemu-virt, backend none, level 600
+vm: initializing swap
+vm: starting swapout thread
+vm: starting swapfile creation thread
+vm: starting swapfile GC thread
+VM Swap Subsystem is ON
+vm_pageout_iothread_internal: WARN: failed to bind thread to pset type; does the hardware topology match expectations?
+No POST boot-arg set.
+load_init_program: attempting to load /usr/appleinternal/sbin/launchd.development
+load_init_program: attempting to load /sbin/launchd
+apfs: pagein asks for 32768 bytes at a time (page size 16384)
+[r[H[2J[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)[3;1H* 1. HakiOS (RAM disk)[4;1H  2. HakiOS Shell (no startup commands)[5;1H  3. Restart[6;1H  4. Shut Down[8;1HChoose the OS (default 1, timeout 5): [H[2J[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)[3;1H* 1. HakiOS (RAM disk)[4;1H  2. HakiOS Shell (no startup commands)[5;1H  3. Restart[6;1H  4. Shut Down[8;1HChoose the OS (default 1, timeout 4): [H[2J[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)[3;1H* 1. HakiOS (RAM disk)[4;1H  2. HakiOS Shell (no startup commands)[5;1H  3. Restart[6;1H  4. Shut Down[8;1HChoose the OS (default 1, timeout 3): [H[2J[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)[3;1H* 1. HakiOS (RAM disk)[4;1H  2. HakiOS Shell (no startup commands)[5;1H  3. Restart[6;1H  4. Shut Down[8;1HChoose the OS (default 1, timeout 2): [H[2J[1;1HOpenCore Boot Menu (HakiOS OpenCore 0.7.5)[3;1H* 1. HakiOS (RAM disk)[4;1H  2. HakiOS Shell (no startup commands)[5;1H  3. Restart[6;1H  4. Shut Down[8;1HChoose the OS (default 1, timeout 1): 
+[r[H[2J[1;71r[1;1H7[73;23H[47m[0m[37m----------------------[0m805:056 05:056 OC: OpenCore HakiOS 0.7.5
+05:057 00:000 OC: Booting HakiOS (RAM disk)
+05:057 00:000 OC: Board QEMU virt (aarch64)
+05:057 00:000 OC: Date 2026-12-25 23:54:44 UTC
+  kernel     Darwin Kernel Version 12377.121.6: Fri Dec 25 23:49:25 UTC 2026; antigravity:xnu-12377-hakios/BUILD/obj/DEVELOPMENT_ARM64_BCM2837
+  release    12377.121.6
+  board      qemu-virt (QEMU virt (aarch64))
+  processors 1
+  memory     3231 MB
+  machine    arm64
+7[73;23H[47m    [0m[37m------------------[0m805:061 00:003 OC: Running OC/Tools/startup.sh
+--- opencore: begin ---
+--- $ ls /
+drwxr-xr-x       224  .
+drwxr-xr-x       224  ..
+drwxr-xr-x        96  sbin
+drwxr-xr-x       128  etc
+drwxr-xr-x        64  mnt
+dr-xr-xr-x       905  dev
+drwxr-xr-x        64  tmp
+7[73;23H[47m        [0m[37m--------------[0m8--- $ df
+/: apfs from root_device, 4096 KB, 0 KB free, read only
+/dev: devfs from devfs, 39 KB, 0 KB free
+7[73;23H[47m             [0m[37m---------[0m8--- $ ps
+  PID  PPID  UID  NAME
+    1     0    0  launchd
+    0     0    0  kernel_task
+7[73;23H[47m                 [0m[37m-----[0m8--- opencore: end ---
+7[73;23H[47m                      [0m[37m[0m805:084 00:023 OC: Handing over to the shell
+a shell on the console: help lists what it can do
+# 78

@@ -249,7 +249,8 @@
         Arranca desde RAM con <code>fastboot boot</code> sin flashear particiones ni requerir archivos de Apple.
       </p>
       <div class="cta-row">
-        <a class="btn primary" id="btn-release" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade/releases/latest">Descargar boot.img (Release)</a>
+        <a class="btn primary" id="btn-boot" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade/raw/main/releases/boot.img">Descargar boot.img (6.7 MiB)</a>
+        <a class="btn secondary" id="btn-zip" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade/raw/main/releases/hakios-27.2-20261225-lemonade.zip">Paquete completo (.zip, 20 MiB)</a>
         <a class="btn secondary" id="btn-repo" href="https://github.com/sudo-apt-update-user/HakiOS-lemonade">Ver repositorio en GitHub</a>
       </div>
     </header>
@@ -385,7 +386,8 @@ e15e5b04f50dfc85aaf8ae6619805de350111fe8cbb0c56fd1be415e9d100b2d  ramdisk.img</c
         const repo = location.pathname.split('/').filter(Boolean)[0] || 'HakiOS-lemonade';
         const base = 'https://github.com/' + owner + '/' + repo;
         document.getElementById('btn-repo').href = base;
-        document.getElementById('btn-release').href = base + '/releases/latest';
+        document.getElementById('btn-boot').href = base + '/raw/main/releases/boot.img';
+        document.getElementById('btn-zip').href = base + '/raw/main/releases/hakios-27.2-20261225-lemonade.zip';
       }
     })();
   </script>

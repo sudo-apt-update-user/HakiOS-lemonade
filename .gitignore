@@ -1,0 +1,17 @@
+# What a HakiOS phone repository never commits
+/firmware/
+*.ipsw
+*.im4p
+DeviceTree*.bin
+identity.bin
+*.apfs
+*.dmg
+*.dtb
+*.dtbo
+/phone.dts
+/dts-android/
+/build/
+*.img
+*.zip
+*.payload
+!/images/**/*.payload

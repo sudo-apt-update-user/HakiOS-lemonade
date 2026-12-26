@@ -21,7 +21,7 @@ fastboot boot boot.img (header v3, DTBs desde vendor_boot)
 
 ## Cómo arrancarlo en tu OnePlus 9 (solo RAM)
 
-1. Descarga [`boot.img` (6.7 MiB)](https://github.com/sudo-apt-update-user/HakiOS-lemonade/raw/main/releases/boot.img) o el paquete completo [`hakios-27.2-20261225-lemonade.zip` (20 MiB)](https://github.com/sudo-apt-update-user/HakiOS-lemonade/raw/main/releases/hakios-27.2-20261225-lemonade.zip) (también disponibles desde la [página del proyecto](https://sudo-apt-update-user.github.io/HakiOS-lemonade/)).
+1. Descarga [`boot.img` (6.7 MiB)](https://github.com/sudo-apt-update-user/HakiOS-lemonade/releases/download/v0.1-kernel-boot/boot.img) o el paquete completo [`hakios-27.2-20261225-lemonade.zip` (20 MiB)](https://github.com/sudo-apt-update-user/HakiOS-lemonade/releases/download/v0.1-kernel-boot/hakios-27.2-20261225-lemonade.zip) desde [Releases](https://github.com/sudo-apt-update-user/HakiOS-lemonade/releases/tag/v0.1-kernel-boot) (o usa `./boot-ram.sh`, que lo descarga y verifica automáticamente).
 2. Verifica el hash SHA-256 (opcional, ver [`SHA256SUMS`](SHA256SUMS)).
 3. Reinicia tu OnePlus 9 con bootloader desbloqueado en modo **fastboot** (`Volumen Abajo + Encendido`, o `adb reboot bootloader`).
 4. Arranca la imagen **en RAM** (no uses `fastboot flash`):

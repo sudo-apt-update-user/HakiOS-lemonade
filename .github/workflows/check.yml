@@ -1,0 +1,35 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  KERNEL_REPOSITORY: oosexgang/hakios-xnu-kernel
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: phone
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.KERNEL_REPOSITORY }}
+          path: kernel
+      - name: Import and validate OnePlus 9 (lemonade) package
+        run: kernel/tools/device.py add --from "$GITHUB_WORKSPACE/phone"
+      - name: Validate board.dts and soc.dtsi
+        run: kernel/tools/boards.py check
+      - name: Show feature readiness for lemonade
+        run: kernel/tools/boards.py status lemonade
+      - name: Verify OpenCore header-v3 patch applies cleanly
+        run: git -C kernel apply --check "$GITHUB_WORKSPACE/phone/patches/0001-opencore-header-v3-vendor-boot.patch"
+      - name: Verify product.json is valid JSON
+        run: python3 -m json.tool phone/device/oneplus/lemonade/product.json > /dev/null

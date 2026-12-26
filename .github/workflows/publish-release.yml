@@ -1,0 +1,33 @@
+name: publish-release-assets
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag'
+        required: true
+        default: 'v0.1-kernel-boot'
+      branch:
+        description: 'Branch holding staged release artifacts'
+        required: true
+        default: 'artifacts-v0.1'
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+      - name: Upload release assets to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            releases/boot.img \
+            releases/hakios-27.2-20261225-lemonade.zip \
+            releases/SHA256SUMS \
+            --clobber
